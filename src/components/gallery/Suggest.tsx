@@ -3,12 +3,13 @@ import { Copy as CopyIcon, Send, PenLine, Link2, ShieldCheck, ArrowUpRight } fro
 import { base, type Kind } from '../../lib/gallery'
 import { address, draftLink } from '../../lib/correspondence'
 import { AboutMast } from './About'
-import { Copy, useLang } from './shared'
+import { Copy, useDraftReady, useLang } from './shared'
 import { FigureKind, safeUrl } from './Moderation'
 import ResearchPrints from './ResearchPrints'
 
 export default function Suggest() {
   const t = useLang()
+  const ready = useDraftReady()
   const [kind, choose] = useState<Kind>('header')
   const [link, setLink] = useState(''),
     [figure, setFigure] = useState(''),
@@ -39,7 +40,7 @@ export default function Suggest() {
       <div className="mail-submission">
         <div className="submit-layout desk-enter">
           <div>
-            <div className="desk-heading">
+            <div className="desk-heading" inert={!ready}>
               <h2>{t('Your figure', '你的插图')}</h2>
               <FigureKind kind={kind} change={choose} />
             </div>
@@ -75,6 +76,7 @@ export default function Suggest() {
                 className="field"
                 type="url"
                 name="paper"
+                disabled={!ready}
                 placeholder="https://arxiv.org/abs/…"
                 ref={field}
                 maxLength={1000}
@@ -95,6 +97,7 @@ export default function Suggest() {
               <input
                 className="field"
                 name="figure"
+                disabled={!ready}
                 placeholder={t('e.g. Figure 2, page 4', '例如第 4 页图 2')}
                 value={figure}
                 maxLength={64}
@@ -107,6 +110,7 @@ export default function Suggest() {
                 className="field"
                 rows={3}
                 name="note"
+                disabled={!ready}
                 maxLength={500}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
@@ -125,7 +129,7 @@ export default function Suggest() {
                   {t('Copy details', '复制信息')}
                 </button>
               )}
-              <button className="primary" type="submit">
+              <button className="primary" type="submit" disabled={!ready}>
                 <Send size={16} />
                 {t('Open email app', '打开邮件应用')}
               </button>

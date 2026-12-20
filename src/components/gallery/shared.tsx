@@ -37,6 +37,12 @@ export function useLang() {
   const zh = useSetting('language') === 'zh'
   return (en: string, cn: string) => (zh ? cn : en)
 }
+// Before hydration a native form could put a private draft in the page URL.
+export function useDraftReady() {
+  const [ready, setReady] = useState(false)
+  useEffect(() => setReady(true), [])
+  return ready
+}
 export type Shelves = Record<string, string[]>
 export function collections(value: string): Shelves {
   try {

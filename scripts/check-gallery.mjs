@@ -56,6 +56,7 @@ assert(
   'Missing email draft',
 )
 assert(contact.includes('href="/PaperGallery/submit/"'), 'Missing submission link')
+assert(/<textarea\b[^>]*\bdisabled\b/.test(contact), 'Contact draft editable before hydration')
 const submit = read('submit/index.html')
 const localReview = fs.existsSync(path.join(dist, 'review/index.html'))
 if (process.env.GITHUB_ACTIONS === 'true') assert(!localReview, 'The review inbox must stay local')
@@ -91,6 +92,11 @@ if (localReview) {
     'Local upload form in Pages build',
   )
   assert(!read('index.html').includes('href="/PaperGallery/review/"'), 'Private inbox linked from Pages')
+  for (const field of ['paper', 'figure', 'note']) {
+    const tag = submit.match(new RegExp('<(?:input|textarea)\\b[^>]*name="' + field + '"[^>]*>'))?.[0]
+    assert(tag && /\bdisabled\b/.test(tag), 'Submission editable before hydration: ' + field)
+  }
+  assert(/<button\b[^>]*type="submit"[^>]*\bdisabled\b/.test(submit), 'Native submission enabled')
 }
 const home = read('index.html')
 assert(

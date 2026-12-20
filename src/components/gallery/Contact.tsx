@@ -17,7 +17,7 @@ import { base } from '../../lib/gallery'
 import { address, draftLink } from '../../lib/correspondence'
 import { AboutIndex, AboutMast, useSelection } from './About'
 import Choice from './Choice'
-import { Copy, useLang } from './shared'
+import { Copy, useDraftReady, useLang } from './shared'
 
 const topics = [
   {
@@ -132,6 +132,7 @@ function Postage() {
 
 export default function Contact() {
   const t = useLang()
+  const ready = useDraftReady()
   const [index, select] = useSelection('topic', topics)
   const [draft, write] = useState('')
   const topic = topics[index]
@@ -199,6 +200,7 @@ export default function Contact() {
             </div>
           </div>
           <textarea
+            disabled={!ready}
             aria-label={t('Your message', '邮件正文')}
             rows={4}
             value={draft}
