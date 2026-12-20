@@ -1,21 +1,40 @@
 ---
-import "../styles/global.css";
-import NavBar from "../components/gallery-ui/NavBar.astro";
-import Footer from "../components/gallery-ui/Footer.astro";
+import '../styles/global.css'
+import '../styles/gallery.css'
+import '../styles/cover.css'
+import '../styles/controls.css'
+import {Header,Footer} from '../components/gallery/Chrome'
+import {base} from '../lib/gallery'
+import {localReview} from '../lib/deployment'
+const {content}=Astro.props
+const title=content.title.includes('Paper Gallery')?content.title:content.title+' | Paper Gallery'
+const description=content.description || 'Explore scientific figures, project websites and design resources curated for researchers.'
+const canonical=new URL(Astro.url.pathname,Astro.site)
 ---
-
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/png" href={`${import.meta.env.BASE_URL === "/" ? "" : import.meta.env.BASE_URL}/logo.png`} />
-		<title>Paper Gallery</title>
-	</head>
-	<body class="flex flex-col min-h-screen bg-background">
-		<NavBar />
-		<main class="flex-1">
-			<slot />
-		</main>
-		<Footer />
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>{title}</title>
+    <meta name="description" content={description}/>
+    <link rel="canonical" href={canonical}/>
+    <meta property="og:title" content={title}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:image" content={new URL(content.image||base+'/media/mark.webp',Astro.site)}/>
+    <link rel="icon" type="image/webp" href={base+'/media/mark.webp'}/>
+    {content.private&&<meta name="robots" content="noindex"/>}
+    <script is:inline>
+      try{
+        const theme=localStorage.getItem('pg.theme')
+        document.documentElement.classList.toggle('dark',theme?theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches)
+      }catch{}
+    </script>
+  </head>
+  <body>
+    <Header client:load path={Astro.url.pathname}/>
+    <main><slot/></main>
+    <Footer client:visible localReview={localReview}/>
+    <div id="status" role="status"></div>
+  </body>
 </html>

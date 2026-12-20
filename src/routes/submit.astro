@@ -1,0 +1,10 @@
+---
+import Main from '../layouts/main.astro'
+import Submit from '../components/gallery/Submit'
+import '../styles/about.css'
+import '../styles/moderation.css'
+import '../styles/submit.css'
+---
+<Main content={{title:'Submit a figure', description:'Submit a research figure to the Paper Gallery team for review.'}}>
+  <Submit client:load/>
+</Main>

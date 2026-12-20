@@ -1,0 +1,15 @@
+---
+import Main from '../../layouts/main.astro'
+import Gallery from './Gallery'
+import {index} from '../../lib/catalog'
+import {kinds,type Scope,picture} from '../../lib/gallery'
+interface Props {scope:Exclude<Scope,'home'>}
+const {scope}=Astro.props
+const entries=index.filter(i=>i.kind===scope)
+const title=scope==='saved'?'Saved':kinds[scope][0]
+---
+<Main content={{title,private:scope==='saved',image:entries.length?picture(entries[0]):undefined}}>
+  <div class="wrap">
+    <Gallery client:load scope={scope} initial={entries.slice(0,12)} count={entries.length}/>
+  </div>
+</Main>

@@ -1,0 +1,10 @@
+---
+import Main from '../layouts/main.astro'
+import Suggest from '../components/gallery/Suggest'
+import '../styles/about.css'
+import '../styles/moderation.css'
+import '../styles/submit.css'
+---
+<Main content={{title:'Submit a figure', description:'Suggest a research figure to the Paper Gallery team for review.'}}>
+  <Suggest client:load/>
+</Main>

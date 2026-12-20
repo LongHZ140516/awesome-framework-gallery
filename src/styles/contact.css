@@ -1,0 +1,311 @@
+.contact-layout > .choice {
+  display: none;
+}
+.contact-layout .about-index {
+  --row: 54px;
+}
+.contact-layout .about-index label:not(:has(:checked)) svg:first-of-type {
+  color: var(--quiet);
+}
+.letter {
+  --letter-space: clamp(30px, 3.3vw, 52px);
+  padding: var(--letter-space) var(--letter-space) 30px;
+  position: relative;
+  background: var(--solid);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow:
+    0 2px 6px #47301c05,
+    0 16px 38px -17px #432e131f;
+}
+.letter:before {
+  content: '';
+  position: absolute;
+  inset: 3px 4px -4px 3px;
+  z-index: -1;
+  transform: rotate(-1.1deg);
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: 0 5px 18px #24190508;
+}
+.dark .letter {
+  box-shadow: 0 14px 36px -15px #0008;
+}
+.postage {
+  width: clamp(135px, 15vw, 211px);
+  position: absolute;
+  top: calc(var(--letter-space) * 0.54);
+  right: calc(var(--letter-space) * 0.57);
+  color: var(--rust);
+  overflow: visible;
+  --letter-ink: #fff4e1;
+}
+.dark .postage {
+  color: #d57655;
+  --letter-ink: #221a14;
+}
+.airmail {
+  transform-origin: 162px 62px;
+  transform: rotate(7deg);
+  transition: transform 0.42s var(--paper-ease);
+}
+.paper-plane {
+  transition: transform 0.42s var(--paper-ease);
+}
+.postmark {
+  color: color-mix(in srgb, var(--ink) 64%, transparent);
+  transform-origin: 109px 64px;
+  transform: rotate(-12deg);
+  animation: postmark 0.48s 0.08s var(--paper-ease) backwards;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .letter:focus-within .airmail,
+  .postage:hover .airmail {
+    transform: rotate(2deg);
+  }
+  .letter:focus-within .paper-plane,
+  .postage:hover .paper-plane {
+    transform: translate(4px, -3px);
+  }
+}
+@keyframes postmark {
+  0% {
+    opacity: 0;
+    transform: translate(6px, -9px) scale(1.35) rotate(-17deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-12deg);
+  }
+}
+.letter-meta {
+  padding-right: clamp(133px, 15vw, 206px);
+  min-height: 98px;
+}
+.letter-address,
+.letter-subject {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.letter-address > span,
+.letter-subject > span {
+  width: 62px;
+  flex: none;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.letter-address a {
+  color: var(--rust);
+  font-weight: 500;
+}
+.letter-address a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.letter-address .icon {
+  color: var(--quiet);
+  width: 32px;
+  min-height: 32px;
+}
+.letter-address .icon:hover {
+  color: var(--rust);
+  background: var(--touch);
+}
+.letter-subject {
+  margin-top: 15px;
+}
+.letter-subject h2 {
+  font-size: clamp(27px, 2.5vw, 36px);
+  letter-spacing: -0.042em;
+  font-weight: 500;
+}
+.letter-subject h2 span {
+  animation: ink-in 0.32s var(--paper-ease);
+  display: block;
+}
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.letter textarea {
+  --ruling: 35px;
+  --ink-line: color-mix(in srgb, var(--line) 76%, transparent);
+  display: block;
+  font: 400 16px / var(--ruling) var(--ui);
+  border: 0;
+  border-top: 1px solid var(--ink-line);
+  border-radius: 0;
+  padding: var(--ruling) 0 0;
+  min-height: calc(var(--ruling) * 4 + 1px);
+  width: 100%;
+  margin-top: 10px;
+  color: var(--ink);
+  caret-color: var(--rust);
+  background: repeating-linear-gradient(
+      transparent 0 calc(var(--ruling) - 1px),
+      var(--ink-line) calc(var(--ruling) - 1px) var(--ruling)
+    )
+    0 var(--ruling) / 100% calc(100% - var(--ruling)) no-repeat local;
+  resize: vertical;
+}
+.letter textarea::placeholder {
+  color: var(--quiet);
+}
+.letter textarea:focus {
+  --ink-line: color-mix(in srgb, var(--rust) 26%, var(--solid));
+  outline: none;
+  border-top-color: var(--touch-line);
+}
+.letter textarea::-webkit-resizer {
+  background: linear-gradient(
+    135deg,
+    transparent 50%,
+    var(--thumb) 51% 58%,
+    transparent 59% 72%,
+    var(--thumb) 73% 80%,
+    transparent 81%
+  );
+}
+.letter textarea:focus-visible {
+  border-top-color: var(--rust);
+}
+.letter-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 32px;
+  justify-content: flex-end;
+}
+.letter-toolbar > * {
+  min-height: 43px;
+}
+.letter-toolbar .primary svg {
+  transition: transform 0.3s var(--paper-ease);
+}
+.letter-toolbar .primary:hover svg {
+  transform: translate(2px, -2px);
+}
+.letter-note {
+  margin-top: 14px;
+  color: var(--quiet);
+  font-size: 13px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 7px;
+}
+.letter-note svg {
+  flex-shrink: 0;
+}
+@media (max-width: 1000px) {
+  .contact-layout .about-index label {
+    font-size: 14px;
+  }
+  .letter-meta {
+    padding-right: 124px;
+    min-height: 90px;
+  }
+  .letter-address > span,
+  .letter-subject > span {
+    width: 50px;
+  }
+}
+@media (max-width: 800px) {
+  .contact-layout {
+    gap: 18px;
+  }
+  .contact-layout .about-index {
+    display: none;
+  }
+  .contact-layout > .choice {
+    display: flex;
+    width: 100%;
+    min-height: 46px;
+  }
+}
+@media (max-width: 540px) {
+  .letter {
+    --letter-space: 20px;
+    padding-bottom: 19px;
+  }
+  .letter-meta {
+    padding-right: 0;
+    min-height: 0;
+  }
+  .letter-address {
+    gap: 4px;
+    flex-wrap: wrap;
+    max-width: calc(100% - 55px);
+  }
+  .letter-address > span {
+    width: 100%;
+    font-size: 12px;
+  }
+  .letter-address a {
+    font-size: 14px;
+  }
+  .letter-subject {
+    margin-top: 16px;
+  }
+  .letter-subject > span {
+    display: none;
+  }
+  .letter-subject h2 {
+    font-size: 28px;
+  }
+  .postage {
+    width: 112px;
+    top: 11px;
+    right: 9px;
+  }
+  .letter textarea {
+    --ruling: 31px;
+    padding-top: 15px;
+    margin-top: 18px;
+    background-position: 0 15px;
+    background-size: 100% calc(100% - 15px);
+  }
+  .letter-toolbar {
+    margin-top: 24px;
+    gap: 8px;
+  }
+  .letter-toolbar > * {
+    padding: 0 8px;
+    font-size: 13px;
+    gap: 6px;
+    flex: auto;
+    min-height: 44px;
+  }
+  .letter-note {
+    justify-content: center;
+    font-size: 12px;
+  }
+}
+@media (max-width: 410px) {
+  .postage {
+    width: 94px;
+    top: 12px;
+    right: 10px;
+  }
+}
+@media (max-width: 370px) {
+  .letter {
+    --letter-space: 15px;
+  }
+  .postage {
+    width: 60px;
+    top: 6px;
+    right: 7px;
+  }
+  .letter-address {
+    max-width: none;
+  }
+  .letter-toolbar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,27 @@
+[
+  { "kind": "header", "arxiv": "2503.11651v1", "figure": 1, "tags": ["3D", "Reconstruction"] },
+  { "kind": "pipeline", "arxiv": "2503.11651v1", "figure": 2, "tags": ["3D", "Transformer"] },
+  { "kind": "examples", "from": "header-Zhang_SkinTokens_2026", "venue": "TOG", "year": 2026 },
+  {
+    "kind": "templates",
+    "title": "Nerfies project page template",
+    "url": "https://github.com/nerfies/nerfies.github.io",
+    "preview": "https://nerfies.github.io/",
+    "poster": true,
+    "tags": ["HTML", "Project page"]
+  },
+  {
+    "kind": "color",
+    "title": "ColorBrewer 2.0",
+    "url": "https://colorbrewer2.org/",
+    "tags": ["Color maps", "Accessibility"]
+  },
+  { "kind": "icon", "title": "Lucide", "url": "https://lucide.dev/", "tags": ["SVG", "Icons"] },
+  {
+    "kind": "repository",
+    "title": "Matplotlib",
+    "url": "https://github.com/matplotlib/matplotlib",
+    "preview": "https://matplotlib.org/",
+    "tags": ["Python", "Visualization"]
+  }
+]

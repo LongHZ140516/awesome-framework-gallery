@@ -1,0 +1,547 @@
+/* Paper, ink and a rust focus ring, shared by all gallery controls. */
+:root {
+  --touch: color-mix(in srgb, var(--rust) 8%, var(--solid));
+  --touch-line: color-mix(in srgb, var(--rust) 38%, var(--line));
+  --flyout: 0 14px 36px -10px #40342625, 0 4px 10px #302c2408;
+  --thumb: color-mix(in srgb, var(--quiet) 47%, var(--wash));
+  --rail: color-mix(in srgb, var(--line) 34%, transparent);
+}
+:root.dark {
+  --flyout: 0 14px 42px -10px #0009, 0 3px 10px #0004;
+}
+html {
+  scrollbar-gutter: stable;
+}
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--rail);
+    border-radius: 12px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--thumb);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: 20px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--rust);
+  }
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--ink);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  :root::-webkit-scrollbar {
+    width: 12px;
+  }
+  :root::-webkit-scrollbar-track {
+    background: var(--paper);
+  }
+  :root::-webkit-scrollbar-thumb {
+    border-width: 3px;
+  }
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: var(--thumb) var(--rail);
+    scrollbar-width: thin;
+  }
+}
+:where(a, button, summary, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 3px;
+}
+.field {
+  transition:
+    border-color 0.18s,
+    background 0.18s,
+    box-shadow 0.18s;
+  caret-color: var(--rust);
+}
+.field:hover,
+.search-trigger:hover {
+  border-color: color-mix(in srgb, var(--quiet) 55%, var(--line));
+}
+.field:focus,
+.find:focus-within,
+.field.choice[aria-expanded='true'] {
+  border-color: var(--rust);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rust) 13%, transparent);
+  outline: none;
+}
+input::placeholder,
+textarea::placeholder {
+  color: color-mix(in srgb, var(--quiet) 85%, transparent);
+}
+input[type='search']::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+textarea.field {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.55;
+}
+input[type='checkbox'] {
+  appearance: none;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  height: 17px;
+  width: 17px;
+  border: 1px solid color-mix(in srgb, var(--quiet) 55%, var(--line));
+  border-radius: 5px;
+  cursor: pointer;
+  background: var(--solid);
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+input[type='checkbox']:hover {
+  border-color: var(--rust);
+}
+input[type='checkbox']::before {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid var(--paper);
+  border-bottom: 2px solid var(--paper);
+  transform: translateY(-1px) rotate(-45deg) scale(0);
+  transition: transform 0.16s;
+}
+input[type='checkbox']:checked {
+  background: var(--rust);
+  border-color: var(--rust);
+}
+input[type='checkbox']:checked::before {
+  transform: translateY(-1px) rotate(-45deg) scale(1);
+}
+@media (forced-colors: active) {
+  input[type='checkbox'] {
+    appearance: auto;
+  }
+  input[type='checkbox']::before {
+    content: none;
+  }
+}
+label:has(input[type='checkbox']) {
+  cursor: pointer;
+}
+.stack .field:invalid:not(:focus):not(:placeholder-shown):user-invalid {
+  border-color: var(--rust);
+}
+@keyframes menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+}
+.nav-group > button svg,
+.field.choice > svg:last-child,
+.paper-info summary svg:last-child {
+  color: var(--quiet);
+  transition:
+    transform 0.22s ease,
+    color 0.16s;
+}
+.nav-group > button[aria-expanded='true'],
+.nav-group[data-current='true'] > button,
+.nav-group > button[aria-expanded='true'] svg {
+  color: var(--rust);
+}
+.nav-group > button[aria-expanded='true'] {
+  background: var(--touch);
+}
+.nav-group > button[aria-expanded='true'] svg,
+.field.choice[aria-expanded='true'] > svg:last-child,
+.paper-info details[open] summary svg:last-child {
+  transform: rotate(180deg);
+  color: var(--rust);
+}
+.drop,
+.choice-panel {
+  background: var(--solid);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--flyout);
+  padding: 6px;
+  transform-origin: top left;
+}
+.drop {
+  display: none;
+  position: absolute;
+  top: calc(100% + 11px);
+  left: -6px;
+  width: 288px;
+  max-height: calc(100dvh - 98px);
+  overflow: auto;
+}
+.drop.shown {
+  display: grid;
+  gap: 2px;
+  animation: menu-enter 0.21s ease-out;
+}
+.drop a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 10px;
+  border-radius: 9px;
+}
+.drop a b {
+  display: block;
+  font-weight: 580;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.drop a small {
+  display: block;
+  color: var(--quiet);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  margin-top: 3px;
+}
+.nav-art {
+  background: var(--touch);
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--rust);
+  flex: none;
+}
+.nav-art svg {
+  width: 18px;
+  height: 18px;
+}
+.nav-arrow {
+  opacity: 0;
+  margin-left: auto;
+  transition:
+    opacity 0.19s,
+    transform 0.19s;
+  transform: translateX(-4px);
+  color: var(--rust);
+}
+.drop a:is(:hover, :focus-visible, [aria-current='page']) {
+  background: var(--wash);
+}
+.drop a[aria-current='page'] b {
+  color: var(--rust);
+}
+.drop a:is(:hover, :focus-visible, [aria-current='page']) .nav-arrow {
+  opacity: 1;
+  transform: none;
+}
+.drop a:is(:hover, :focus-visible, [aria-current='page']) .nav-art {
+  background: var(--solid);
+}
+@media (max-width: 990px) {
+  .top nav.open {
+    padding: 10px max(14px, 3.5%) 18px;
+    gap: 3px;
+    background: var(--solid);
+    overscroll-behavior: contain;
+    box-shadow: var(--flyout);
+    animation: menu-enter 0.18s;
+  }
+  .top nav.open > .mobile,
+  .nav-group > button {
+    padding: 12px;
+  }
+  .drop {
+    position: static;
+    max-height: none;
+    width: 100%;
+    border: none;
+    box-shadow: none;
+    padding: 5px 0 7px 8px;
+  }
+  .drop a {
+    padding: 9px 12px;
+  }
+  .drop a small {
+    font-size: 13px;
+  }
+  .drop .nav-arrow {
+    opacity: 0.75;
+  }
+  .top nav.open > .mobile:last-child {
+    margin-top: 6px;
+    border-top: 1px solid var(--line);
+    color: var(--quiet);
+  }
+}
+.field.choice {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  text-align: left;
+  min-width: 0;
+  max-width: 100%;
+  padding: 9px 11px;
+  line-height: 1.3;
+}
+.choice svg {
+  color: var(--quiet);
+}
+.choice span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.choice[data-picked='true'] {
+  color: var(--rust);
+  border-color: var(--touch-line);
+  background: var(--touch);
+}
+.choice[data-picked='true'] svg {
+  color: var(--rust);
+}
+.choice-panel {
+  visibility: hidden;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: min(260px, calc(100vw - 20px));
+  max-height: min(356px, var(--room, 60dvh));
+  display: flex;
+  flex-direction: column;
+  z-index: 60;
+  animation: menu-enter 0.16s ease-out;
+}
+.choice-panel[data-side='top'] {
+  transform-origin: bottom left;
+}
+.choice-search {
+  margin: 0 4px 5px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: var(--quiet);
+  padding: 0 6px;
+  min-height: 42px;
+  border-bottom: 1px solid var(--line);
+}
+.choice-search input {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 14px;
+  outline: none;
+  caret-color: var(--rust);
+}
+.choice-search .icon {
+  width: 28px;
+  min-height: 28px;
+}
+.choice-search small {
+  font-size: 12px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.choice-list {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 4px;
+}
+.choice-option {
+  margin: 1px 2px 1px 0;
+  min-height: 37px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background 0.13s;
+}
+.choice-option > svg {
+  flex: none;
+  stroke-width: 2;
+}
+.choice-option[aria-selected='true'] {
+  color: var(--rust);
+  background: var(--touch);
+  font-weight: 550;
+}
+.choice-option[data-active='true']:not([aria-selected='true']),
+.choice-option:hover {
+  background: var(--wash);
+}
+.choice-list:has(.choice-option:hover)
+  .choice-option[data-active='true']:not([aria-selected='true'], :hover) {
+  background: none;
+}
+.choice-list p {
+  font-size: 14px;
+  text-align: center;
+  color: var(--quiet);
+  padding: 18px;
+}
+.choice-option .venue {
+  font-size: 12px;
+}
+@media (max-width: 650px) {
+  .choice-search input {
+    font-size: 16px;
+  }
+  .choice-option {
+    min-height: 43px;
+  }
+  .filterbox .field.choice {
+    font-size: 14px;
+    flex-basis: 40%;
+  }
+  .choice-panel {
+    max-height: min(42dvh, var(--room, 42dvh));
+  }
+  .filterbox .color-row {
+    width: 100%;
+  }
+}
+.sheet.site-search .sheet-in {
+  display: flex;
+  flex-direction: column;
+  max-height: 84dvh;
+}
+.site-search .find {
+  flex: none;
+}
+.site-search .sub {
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+.search-results {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding: 5px 7px 4px 3px;
+  margin: 0 -5px;
+}
+.search-results .match {
+  gap: 12px;
+}
+.search-results .match img {
+  border: 1px solid var(--line);
+}
+.search-results .match > svg {
+  color: var(--quiet);
+}
+.search-results .match:hover > svg {
+  transform: translate(2px, -2px);
+  color: var(--rust);
+}
+.search-empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 25px 12px;
+  color: var(--quiet);
+}
+.paper-info summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  border-radius: 6px;
+  transition: color 0.18s;
+}
+.paper-info summary::-webkit-details-marker {
+  display: none;
+}
+.paper-info summary svg:first-child {
+  color: var(--rust);
+}
+.paper-info summary svg:last-child {
+  margin-left: auto;
+}
+.paper-info summary:hover,
+.paper-info details[open] summary {
+  color: var(--rust);
+}
+.paper-info details[open] p {
+  color: color-mix(in srgb, var(--quiet) 60%, var(--ink));
+  animation: arrive 0.2s ease-out;
+}
+.paper-info details[open] {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+.facts div {
+  align-items: baseline;
+}
+.facts span {
+  gap: 5px;
+}
+.facts a {
+  background: var(--wash);
+  padding: 3px 8px;
+  line-height: 1.4;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.facts a:hover {
+  background: var(--touch);
+  color: var(--rust);
+  text-decoration: none;
+}
+.choice-list:focus {
+  outline: none;
+}
+.choice-list:focus-visible .choice-option[data-active='true'] {
+  box-shadow: inset 0 0 0 1px var(--touch-line);
+}
+.choice-option > span:not(.venue) {
+  min-width: 0;
+}
+.choice-search:focus-within > svg {
+  color: var(--rust);
+}
+.sheet.copy-manual {
+  max-width: min(92vw, 478px);
+}
+.copy-manual p {
+  color: var(--quiet);
+  line-height: 1.6;
+}
+.copy-manual textarea {
+  display: block;
+  margin-top: 16px;
+}
+.copy-manual textarea {
+  font-family: ui-monospace, monospace;
+  font-size: 14px;
+}
+.control-hint {
+  position: fixed;
+  inset: auto;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+  max-width: min(320px, calc(100vw - 22px));
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  padding: 7px 11px;
+  border-radius: 7px;
+  box-shadow: 0 4px 18px #1512101c;
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 12px/1.48 var(--ui);
+  letter-spacing: 0.005em;
+  animation: menu-enter 0.15s ease-out;
+}

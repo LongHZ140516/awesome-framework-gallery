@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Generated assets and private local moderation data
+public/media/
+.gallery/
+.local-review/

@@ -1,0 +1,10 @@
+---
+import Main from '../layouts/main.astro'
+import Review from '../components/gallery/Review'
+import '../styles/about.css'
+import '../styles/moderation.css'
+import '../styles/review.css'
+---
+<Main content={{title:'Review inbox', private:true}}>
+  <Review client:load/>
+</Main>

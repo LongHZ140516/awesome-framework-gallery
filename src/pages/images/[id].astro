@@ -1,68 +1,19 @@
 ---
-import MainLayout from "../../layouts/main.astro";
-import ImagePage from "@/components/gallery-ui/ImagePage.astro";
-import { getCollection } from "astro:content";
-
-export async function getStaticPaths() {
-    // Get all papers from both header and pipeline categories
-    const allPapers = await getCollection("images");
-    const cwd = process.cwd();
-
-    return allPapers.map((entry) => {
-        const { id, data, body } = entry;
-        const filename = id.split("/").pop()?.replace(".md", "") || "";
-        const category = id.split("/")[0]; // header or pipeline
-
-        // Use category prefix to avoid ID conflicts between header and pipeline
-        const uniqueId = `${category}-${filename}`;
-
-        // Build paths for both server-side (Vibrant) and client-side (browser) access
-        const serverImagePath = `${cwd}/public/images/${category}/${data.image}`;
-        // For browser display, we'll use a path that references the source
-        const clientImagePath = `${import.meta.env.BASE_URL === "/" ? "" : import.meta.env.BASE_URL}/images/${category}/${data.image}`;
-
-        return {
-            params: { id: uniqueId },
-            props: {
-                item: {
-                    id: uniqueId,
-                    title: data.title,
-                    authors: data.authors.join(", "),
-                    abstract: body || "",
-                    bibtex: data.bibtex || "",
-                    serverImagePath, // For Vibrant color extraction
-                    clientImagePath, // For browser display
-                    paperLink: data.paper || null,
-                    githubLink: data.code || null,
-                    projectpageLink: data.project || null,
-                    license: data.license || null,
-                },
-            },
-        };
-    });
+import Main from '../../layouts/main.astro'
+import Reader from '../../components/gallery/Reader'
+import {isFigure,picture} from '../../lib/gallery'
+import {papers,card} from '../../lib/catalog'
+export function getStaticPaths(){
+  const figures=papers.filter(isFigure)
+  return figures.map(item=>{
+    const family=figures.filter(i=>item.link&&i.link===item.link||i.id===item.id).map(card)
+    const score=(i:typeof item)=>i.tags.filter(tag=>item.tags.includes(tag)).length*3+Number(i.kind===item.kind)+Number(i.venue===item.venue)
+    const related=figures.filter(i=>i.link!==item.link).sort((a,b)=>score(b)-score(a)).slice(0,4).map(card)
+    return {params:{id:item.id},props:{item,family,related}}
+  })
 }
-
-const { item } = Astro.props;
-
-// Fallback values if data is missing
-const title = item.title || "Untitled Image";
-const authors = item.authors || "Unknown Authors";
-const abstract = item.abstract || "No abstract available.";
-const cite = item.bibtex || "";
-const license = item.license || "";
+const {item,family,related}=Astro.props
 ---
-
-<MainLayout content={{ title: item.title }}>
-    <ImagePage
-        title={title}
-        authors={authors}
-        abstract={abstract}
-        cite={cite}
-        serverImgSrc={item.serverImagePath}
-        clientImgSrc={item.clientImagePath}
-        paperLink={item.paperLink || null}
-        githubLink={item.githubLink || null}
-        projectpageLink={item.projectpageLink || null}
-        license={license}
-    />
-</MainLayout>
+<Main content={{title:item.title,image:picture(item,true),description:[item.authors,item.venue,item.year].join(' · ')}}>
+  <Reader client:load item={item} family={family} related={related}/>
+</Main>
